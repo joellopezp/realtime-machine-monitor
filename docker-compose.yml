@@ -1,0 +1,15 @@
+services:
+  monitor:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # "Simulated" para la demo. Para un PLC Siemens real usa "S7" y ajusta la IP.
+      Monitor__PlcMode: Simulated
+      Monitor__S7__Ip: 192.168.0.10
+    volumes:
+      - readings:/app/data
+    restart: unless-stopped
+
+volumes:
+  readings:

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor de planta en tiempo real</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Monitor de planta</h1>
+            <p class="subtitle">Velocidad de máquinas leída desde PLC · actualización en vivo por SignalR</p>
+        </div>
+        <div class="connection" id="connection" data-state="connecting">
+            <span class="dot"></span><span id="connection-text">Conectando…</span>
+        </div>
+    </header>
+
+    <section class="summary" aria-label="Resumen de planta">
+        <div class="pill running"><span class="count" id="count-Running">0</span> En marcha</div>
+        <div class="pill degraded"><span class="count" id="count-Degraded">0</span> Baja velocidad</div>
+        <div class="pill stopped"><span class="count" id="count-Stopped">0</span> Detenidas</div>
+        <div class="pill offline"><span class="count" id="count-Offline">0</span> Sin señal</div>
+    </section>
+
+    <main class="grid" id="machines" aria-live="polite"></main>
+
+    <template id="machine-card">
+        <article class="card">
+            <div class="semaphore" aria-hidden="true">
+                <span class="light red"></span>
+                <span class="light yellow"></span>
+                <span class="light green"></span>
+            </div>
+            <div class="info">
+                <header>
+                    <h2 class="name"></h2>
+                    <span class="machine-id"></span>
+                </header>
+                <div class="rpm"><span class="rpm-value">—</span> <span class="unit">RPM</span></div>
+                <div class="status-text"></div>
+                <div class="bar"><div class="bar-fill"></div></div>
+                <div class="meta"><span class="nominal"></span><span class="last-read"></span></div>
+                <canvas class="spark" width="300" height="48" aria-label="RPM del último minuto"></canvas>
+            </div>
+        </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

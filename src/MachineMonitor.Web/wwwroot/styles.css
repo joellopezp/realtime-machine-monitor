@@ -1,0 +1,112 @@
+:root {
+    --bg: #0f1419;
+    --panel: #182029;
+    --panel-border: #263241;
+    --text: #e6edf3;
+    --muted: #8b98a7;
+    --green: #2ecc71;
+    --yellow: #f5c542;
+    --red: #ff5c5c;
+    --gray: #6b7785;
+    --off: #2a3440;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 2rem;
+    border-bottom: 1px solid var(--panel-border);
+}
+
+h1 { margin: 0; font-size: 1.4rem; }
+.subtitle { margin: .25rem 0 0; color: var(--muted); font-size: .9rem; }
+
+.connection { display: flex; align-items: center; gap: .5rem; font-size: .9rem; color: var(--muted); }
+.connection .dot { width: .6rem; height: .6rem; border-radius: 50%; background: var(--yellow); }
+.connection[data-state="connected"] .dot { background: var(--green); }
+.connection[data-state="disconnected"] .dot { background: var(--red); }
+
+.summary { display: flex; flex-wrap: wrap; gap: .75rem; padding: 1.25rem 2rem 0; }
+.pill {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .5rem .9rem; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--panel-border);
+    font-size: .9rem; color: var(--muted);
+}
+.pill .count { font-weight: 700; font-size: 1.1rem; color: var(--text); }
+.pill.running .count { color: var(--green); }
+.pill.degraded .count { color: var(--yellow); }
+.pill.stopped .count { color: var(--red); }
+.pill.offline .count { color: var(--gray); }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+    padding: 1.25rem 2rem 2rem;
+}
+
+.card {
+    display: flex; gap: 1rem;
+    padding: 1rem;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-left: 4px solid var(--gray);
+    border-radius: 10px;
+    transition: border-color .3s;
+}
+.card[data-status="Running"] { border-left-color: var(--green); }
+.card[data-status="Degraded"] { border-left-color: var(--yellow); }
+.card[data-status="Stopped"] { border-left-color: var(--red); }
+
+.semaphore {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: .5rem .45rem; background: #0a0e12; border-radius: 10px; height: 118px;
+}
+.light { width: 28px; height: 28px; border-radius: 50%; background: var(--off); transition: background .3s, box-shadow .3s; }
+.card[data-status="Stopped"] .light.red { background: var(--red); box-shadow: 0 0 14px var(--red); }
+.card[data-status="Degraded"] .light.yellow { background: var(--yellow); box-shadow: 0 0 14px var(--yellow); }
+.card[data-status="Running"] .light.green { background: var(--green); box-shadow: 0 0 14px var(--green); }
+.card[data-status="Offline"] .light { animation: blink 1.6s infinite; }
+
+@keyframes blink { 50% { background: #3a4654; } }
+
+.info { flex: 1; min-width: 0; }
+.info header { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.name { margin: 0; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.machine-id { color: var(--muted); font-size: .8rem; font-family: ui-monospace, monospace; }
+
+.rpm { margin-top: .35rem; }
+.rpm-value { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.unit { color: var(--muted); font-size: .85rem; }
+
+.status-text { font-size: .85rem; font-weight: 600; color: var(--gray); }
+.card[data-status="Running"] .status-text { color: var(--green); }
+.card[data-status="Degraded"] .status-text { color: var(--yellow); }
+.card[data-status="Stopped"] .status-text { color: var(--red); }
+
+.bar { height: 6px; margin-top: .5rem; background: var(--off); border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0; background: var(--gray); transition: width .5s, background .3s; }
+.card[data-status="Running"] .bar-fill { background: var(--green); }
+.card[data-status="Degraded"] .bar-fill { background: var(--yellow); }
+.card[data-status="Stopped"] .bar-fill { background: var(--red); }
+
+.meta { display: flex; justify-content: space-between; margin-top: .35rem; font-size: .75rem; color: var(--muted); }
+
+.spark { display: block; width: 100%; height: 48px; margin-top: .5rem; }
+
+@media (max-width: 600px) {
+    .topbar, .summary, .grid { padding-left: 1rem; padding-right: 1rem; }
+    .topbar { flex-direction: column; align-items: flex-start; }
+}
